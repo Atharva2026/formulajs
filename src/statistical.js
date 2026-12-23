@@ -71,7 +71,7 @@ export function AVERAGE() {
 
   result = sum / count
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
@@ -125,7 +125,7 @@ export function AVERAGEA() {
 
   result = sum / count
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
@@ -199,7 +199,7 @@ export function AVERAGEIFS() {
   const result = values.reduce((acc, value) => acc + value, 0)
   const average = result / values.length
 
-  return isNaN(average) ? 0 : average
+  return Number.isNaN(Number(average)) ? 0 : average
 }
 
 export const BETA = {}
@@ -1130,7 +1130,7 @@ export function GAMMA(number) {
     return error.num
   }
 
-  if (parseInt(number, 10) === number && number < 0) {
+  if (Number.parseInt(number, 10) === number && number < 0) {
     return error.num
   }
 
@@ -1724,7 +1724,7 @@ export function MEDIAN() {
 
   let result = jStat.median(range)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
@@ -2601,7 +2601,7 @@ STDEV.P = function () {
 
   let result = Math.sqrt(v)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
@@ -2651,7 +2651,7 @@ export function STDEVPA() {
 
   let result = Math.sqrt(v)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
@@ -2936,7 +2936,7 @@ VAR.P = function () {
 
   result = sigma / n
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
@@ -3039,7 +3039,7 @@ export function VARPA() {
 
   result = sigma / count
 
-  if (isNaN(result)) {
+  if (Number.isNaN(Number(result))) {
     result = error.num
   }
 
