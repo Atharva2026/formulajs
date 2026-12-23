@@ -278,7 +278,7 @@ export function parseBool(bool) {
     }
   }
 
-  if (bool instanceof Date && !isNaN(bool)) {
+  if (bool instanceof Date && !Number.isNaN(Number(bool))) {
     return true
   }
 
@@ -286,12 +286,12 @@ export function parseBool(bool) {
 }
 
 export function parseDate(date) {
-  if (!isNaN(date)) {
+  if (!Number.isNaN(Number(date))) {
     if (date instanceof Date) {
       return new Date(date)
     }
 
-    const d = parseFloat(date)
+    const d = Number.parseFloat(date)
 
     if (d < 0 || d >= 2958466) {
       return error.num
@@ -303,7 +303,7 @@ export function parseDate(date) {
   if (typeof date === 'string') {
     date = /(\d{4})-(\d\d?)-(\d\d?)$/.test(date) ? new Date(date + 'T00:00:00.000') : new Date(date)
 
-    if (!isNaN(date)) {
+    if (!Number.isNaN(Number(date))) {
       return date
     }
   }
@@ -360,8 +360,8 @@ export function parseNumber(string) {
     string = +string
   }
 
-  if (!isNaN(string) && string !== '') {
-    return parseFloat(string)
+  if (!Number.isNaN(Number(string)) && string !== '') {
+    return Number.parseFloat(string)
   }
 
   return error.value
