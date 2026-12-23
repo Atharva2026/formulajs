@@ -25,7 +25,7 @@ describe('Information', () => {
     expect(information.ISERR(1)).to.equal(false)
     expect(information.ISERR(error.na)).to.equal(false)
     expect(information.ISERR(error.value)).to.equal(true)
-    expect(information.ISERR(NaN)).to.equal(true)
+    expect(information.ISERR(Number.NaN)).to.equal(true)
     expect(information.ISERR(1 / 0)).to.equal(true)
   })
 
