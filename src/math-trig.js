@@ -41,7 +41,7 @@ export function ACOS(number) {
 
   let result = Math.acos(number)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     result = error.num
   }
 
@@ -65,7 +65,7 @@ export function ACOSH(number) {
 
   let result = Math.log(number + Math.sqrt(number * number - 1))
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     result = error.num
   }
 
@@ -109,7 +109,7 @@ export function ACOTH(number) {
 
   let result = 0.5 * Math.log((number + 1) / (number - 1))
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     result = error.num
   }
 
@@ -239,7 +239,7 @@ export function ASIN(number) {
 
   let result = Math.asin(number)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     result = error.num
   }
 
@@ -320,7 +320,7 @@ export function ATANH(number) {
 
   let result = Math.log((1 + number) / (1 - number)) / 2
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     result = error.num
   }
 
@@ -642,9 +642,9 @@ export function DECIMAL(text, radix) {
     return error.num
   }
 
-  const result = parseInt(text, radix)
+  const result = Number.parseInt(text, radix)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     return error.num
   }
 
@@ -1155,7 +1155,7 @@ export function MUNIT(dimension) {
     return error.na
   }
 
-  dimension = parseInt(dimension)
+  dimension = Number.parseInt(dimension)
 
   if (!dimension || dimension <= 0) {
     return error.value
@@ -1226,7 +1226,7 @@ export function POWER(number, power) {
 
   const result = Math.pow(number, power)
 
-  if (isNaN(result)) {
+  if (Number.isNaN(result)) {
     return error.num
   }
 
@@ -1283,7 +1283,7 @@ export function QUOTIENT(numerator, denominator) {
     return anyError
   }
 
-  return parseInt(numerator / denominator, 10)
+  return Number.parseInt(numerator / denominator, 10)
 }
 
 /**
@@ -1726,9 +1726,9 @@ export function SUM() {
     } else if (typeof value === 'number') {
       result += value
     } else if (typeof value === 'string') {
-      const parsed = parseFloat(value)
+      const parsed = Number.parseFloat(value)
 
-      !isNaN(parsed) && (result += parsed)
+      !Number.isNaN(parsed) && (result += parsed)
     } else if (Array.isArray(value)) {
       const inner_result = SUM.apply(null, value)
 
