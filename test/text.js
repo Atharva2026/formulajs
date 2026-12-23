@@ -218,7 +218,7 @@ describe('Text', () => {
     expect(text.PROPER(true)).to.equal('True')
     expect(text.PROPER(false)).to.equal('False')
     expect(text.PROPER(90)).to.equal('90')
-    expect(text.PROPER(NaN)).to.equal(error.value)
+    expect(text.PROPER(Number.NaN)).to.equal(error.value)
     expect(text.PROPER()).to.equal('')
   })
 
