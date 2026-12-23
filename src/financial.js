@@ -4,7 +4,7 @@ import * as utils from './utils/common.js'
 import { isDefined } from './utils/common.js'
 
 function validDate(d) {
-  return d && d.getTime && !isNaN(d.getTime())
+  return d && d.getTime && !Number.isNaN(d.getTime())
 }
 
 function ensureDate(d) {
@@ -487,10 +487,10 @@ export function DOLLARDE(fractional_dollar, fraction) {
   }
 
   // Truncate fraction if it is not an integer
-  fraction = parseInt(fraction, 10)
+  fraction = Number.parseInt(fraction, 10)
 
   // Compute integer part
-  let result = parseInt(fractional_dollar, 10)
+  let result = Number.parseInt(fractional_dollar, 10)
 
   // Add decimal part
   result += ((fractional_dollar % 1) * Math.pow(10, Math.ceil(Math.log(fraction) / Math.LN10))) / fraction
@@ -532,10 +532,10 @@ export function DOLLARFR(decimal_dollar, fraction) {
   }
 
   // Truncate fraction if it is not an integer
-  fraction = parseInt(fraction, 10)
+  fraction = Number.parseInt(fraction, 10)
 
   // Compute integer part
-  let result = parseInt(decimal_dollar, 10)
+  let result = Number.parseInt(decimal_dollar, 10)
 
   // Add decimal part
   result += (decimal_dollar % 1) * Math.pow(10, -Math.ceil(Math.log(fraction) / Math.LN10)) * fraction
@@ -567,7 +567,7 @@ export function EFFECT(nominal_rate, npery) {
   }
 
   // Truncate periods if it is not an integer
-  npery = parseInt(npery, 10)
+  npery = Number.parseInt(npery, 10)
 
   // Return effective annual interest rate
   return Math.pow(1 + nominal_rate / npery, npery) - 1
@@ -970,7 +970,7 @@ export function NOMINAL(effect_rate, npery) {
   }
 
   // Truncate periods if it is not an integer
-  npery = parseInt(npery, 10)
+  npery = Number.parseInt(npery, 10)
 
   // Return nominal annual interest rate
   return (Math.pow(effect_rate + 1, 1 / npery) - 1) * npery
@@ -1407,7 +1407,7 @@ export function SYD(cost, salvage, life, per) {
   }
 
   // Truncate period if it is not an integer
-  per = parseInt(per, 10)
+  per = Number.parseInt(per, 10)
 
   // Return straight-line depreciation
   return ((cost - salvage) * (life - per + 1) * 2) / (life * (life + 1))
