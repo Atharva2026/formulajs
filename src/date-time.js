@@ -193,7 +193,7 @@ export function DATEVALUE(date_text) {
 
   const date = Date.parse(date_text)
 
-  if (isNaN(date)) {
+  if (Number.isNaN(Number(date))) {
     return error.value
   }
 
@@ -321,7 +321,7 @@ export function EDATE(start_date, months) {
     return start_date
   }
 
-  if (isNaN(months)) {
+  if (Number.isNaN(Number(months))) {
     return error.value
   }
 
@@ -329,7 +329,7 @@ export function EDATE(start_date, months) {
   let storedDay = start_date.getDate()
   start_date.setDate(1)
 
-  months = parseInt(months, 10)
+  months = Number.parseInt(months, 10)
   start_date.setMonth(start_date.getMonth() + months)
 
   let targetMonth = start_date.getMonth()
@@ -367,11 +367,11 @@ export function EOMONTH(start_date, months) {
     return start_date
   }
 
-  if (isNaN(months)) {
+  if (Number.isNaN(Number(months))) {
     return error.value
   }
 
-  months = parseInt(months, 10)
+  months = Number.parseInt(months, 10)
 
   const eoMonth = new Date(start_date.getFullYear(), start_date.getMonth() + months + 1, 0)
 
