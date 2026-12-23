@@ -716,7 +716,7 @@ describe('Math & Trig', () => {
     }
 
     const average = sum / n
-    expect(Number(parseInt(average), 10)).to.equal(0)
+    expect(Number(Number.parseInt(average), 10)).to.equal(0)
   })
 
   it('RANDBETWEEN', () => {
@@ -730,7 +730,7 @@ describe('Math & Trig', () => {
     }
 
     const average = sum / n
-    expect(Number(parseInt(average, 10))).to.equal(7)
+    expect(Number(Number.parseInt(average, 10))).to.equal(7)
     expect(mathTrig.RANDBETWEEN(bottom, 'invalid')).to.equal(error.value)
   })
 
