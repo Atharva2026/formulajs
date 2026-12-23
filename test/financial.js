@@ -576,7 +576,7 @@ describe('Financial', () => {
     expect(financial.NPV(0.1, ['30', true, null, error.value])).to.equal(0)
     expect(financial.NPV(0.1, [10, 'label', 0, 20])).to.approximately(24.11720510894064, 1e-9)
     expect(financial.NPV()).to.equal(error.value)
-    expect(financial.NPV(0.1, [10, NaN, 20])).to.equal(error.value)
+    expect(financial.NPV(0.1, [10, Number.NaN, 20])).to.equal(error.value)
   })
 
   it('NPV parses values passed directly', () => {
@@ -671,19 +671,19 @@ describe('Financial', () => {
 
   it('RRI', () => {
     expect(financial.RRI(8, 10000, 11000)).to.approximately(0.011985024140399592, 1e-9)
-    expect(financial.RRI(NaN, 10000, 11000)).to.equal(error.value)
+    expect(financial.RRI(Number.NaN, 10000, 11000)).to.equal(error.value)
     expect(financial.RRI(0, 10000, 11000)).to.equal(error.num)
   })
 
   it('SLN', () => {
     expect(financial.SLN(30000, 7500, 10)).to.equal(2250)
-    expect(financial.SLN(NaN, 7500, 10)).to.equal(error.value)
+    expect(financial.SLN(Number.NaN, 7500, 10)).to.equal(error.value)
     expect(financial.SLN(30000, 7500, 0)).to.equal(error.num)
   })
 
   it('SYD', () => {
     expect(financial.SYD(30, 7, 10, 1)).to.approximately(4.181818181818182, 1e-9)
-    expect(financial.SYD(NaN, 7, 10, 1)).to.equal(error.value)
+    expect(financial.SYD(Number.NaN, 7, 10, 1)).to.equal(error.value)
     expect(financial.SYD(30, 7, 0, 1)).to.equal(error.num)
     expect(financial.SYD(30, 7, 10, 11)).to.equal(error.num)
   })
