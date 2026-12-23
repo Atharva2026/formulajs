@@ -310,7 +310,7 @@ describe('Utils => Common', () => {
       expect(utils.parseBool('TRUE')).to.equal(true)
       expect(utils.parseBool('FALSE')).to.equal(false)
       expect(utils.parseBool(new Date())).to.equal(true)
-      expect(utils.parseBool(NaN)).to.equal(true)
+      expect(utils.parseBool(Number.NaN)).to.equal(true)
       const err = new Error()
       expect(utils.parseBool(err)).to.equal(err)
     })
